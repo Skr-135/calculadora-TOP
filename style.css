@@ -1,0 +1,79 @@
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    border: 3px solid;
+    height: 75vh;
+    width: 50vh;
+    justify-content: baseline;
+    align-items: center;
+}
+
+.pantalla {
+    border: 3px solid;
+    height: 15%;
+    width: 80%;
+    margin-top: 10px;
+}
+
+.botones {
+    display: flex;
+    border: 3px blue slid;
+    height: 80%;
+    width: 95%;
+
+}
+
+.numeros {
+    display: flex;
+    border: 3px green soli;
+    height: 100%;
+    width: 80%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-evenly;
+
+}
+
+.comandos {
+    display: flex;
+    border: 3px orange soli;
+    height: 100%;
+    width: 20%;
+    flex-direction:column;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.boton {
+    box-sizing: border-box;
+    height: 20%;
+    width: 30%;
+    font-size: larger;
+}
+
+.boton3 {
+    box-sizing: border-box;
+    height: 20%;
+    width: 30%;
+    font-size: larger;
+}
+
+.boton2 {
+    box-sizing: border-box;
+    height: 15%;
+    width: 50%;
+    border-radius: 50%;
+    font-size: xx-large;
+}
+
+#reset,
+#borrar {
+    font-size: xx-small;
+}
