@@ -23,6 +23,8 @@ function inputN1 (event){
             numeroAct2 += numeroPrev
         }
         actualizarPantalla()
+
+    
         
         console.log(numeroAct1, selecAct, numeroAct2, etapa, "consola de inputN1")
 }
@@ -35,9 +37,20 @@ botonesNumeros.forEach((botonIndividual) =>{
 
 function inputS (event){
     const selecPrev = event.target.textContent;
-    selecAct = selecPrev 
+
+    if (numeroAct2 !== "") {
+        let resultadoParcial = operar(numeroAct1, selecAct, numeroAct2);
+        
+        numeroAct1 = resultadoParcial.toString(); 
+        numeroAct2 = ""; 
+    }
+
+    selecAct = selecPrev; 
     etapa = "numeroAct2";
-console.log(numeroAct1, selecAct, numeroAct2, etapa, "console de inputS");}
+    
+    console.log(numeroAct1, selecAct, numeroAct2, etapa, "console de inputS");
+    actualizarPantalla();
+}
 
 botonesSelec.forEach((botonIndividual) =>{
     botonIndividual.addEventListener("click", inputS)
@@ -50,7 +63,7 @@ function inputE (event){
     const resultado = operar(numeroAct1, selecAct, numeroAct2)
     pantalla.textContent = resultado
     if (resultado === 26){
-        pantalla.textContent = "Te amo Madre!!<3 ;)"
+        pantalla.textContent = "Te amo madre!<3"
     }
     console.log(resultado + " resultado")
     console.log(numeroAct1, selecAct, numeroAct2, etapa, "consola de inputE")
@@ -68,6 +81,27 @@ function actualizarPantalla (){
     else if (etapa === "numeroAct2"){
          pantalla.textContent = numeroAct1 + selecAct + numeroAct2
      }
+     let textoMostrar = "";
+
+    if (etapa === "numeroAct1"){
+        textoMostrar = numeroAct1;
+        pantalla.textContent = textoMostrar;
+    }
+    else if (etapa === "numeroAct2"){
+        textoMostrar = numeroAct1 + selecAct + numeroAct2;
+        pantalla.textContent = textoMostrar;
+    }
+     
+    const longitud = textoMostrar.length;
+
+    if (longitud > 12) {
+        pantalla.style.fontSize = "1rem";
+    } else if (longitud > 8) {
+        pantalla.style.fontSize = "1.5rem";
+    } else {
+        pantalla.style.fontSize = "2rem"; 
+    }
+     
 }
 
 function resetF (event){
@@ -132,3 +166,28 @@ function operar (numeroAct1, selecAct, numeroAct2){
         return dividir(numeroAct1, numeroAct2)
     }
 }
+
+document.addEventListener("keydown", (event) => {
+    const tecla = event.key;
+
+    // Números del 0 al 9 y punto decimal
+    if ((tecla >= "0" && tecla <= "9") || tecla === ".") {
+        inputN1(tecla);
+    }
+    // Operadores básicos
+    else if (tecla === "+" || tecla === "-" || tecla === "*" || tecla === "/") {
+        inputS(tecla);
+    }
+    // Enter o signo igual para calcular
+    else if (tecla === "Enter" || tecla === "=") {
+        inputE();
+    }
+    // Backspace para borrar el último dígito
+    else if (tecla === "Backspace") {
+        borrarF();
+    }
+    // Escape para reiniciar (Reset)
+    else if (tecla === "Escape") {
+        resetF();
+    }
+});

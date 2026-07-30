@@ -1,33 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+
 body {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background-color: #f0f2f5;
 }
 
 .container {
     display: flex;
     flex-direction: column;
-    border: 3px solid;
     height: 75vh;
     width: 50vh;
     justify-content: baseline;
     align-items: center;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 .pantalla {
-    border: 3px solid;
     height: 15%;
     width: 80%;
     margin-top: 10px;
+    background-color: #284630;
+    border-radius: 10px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding-left: 15px;
+    padding-right: 15px;
+    font-size: 3em;
+    font-family: 'Share Tech Mono', monospace; 
+    background-color: #d1dcd6; 
+    color: #111;              
+    letter-spacing: 2px;       
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
 }
 
 .botones {
     display: flex;
-    border: 3px blue slid;
     height: 80%;
     width: 95%;
-
 }
 
 .numeros {
@@ -56,6 +74,8 @@ body {
     height: 20%;
     width: 30%;
     font-size: larger;
+    border-radius: 30px;
+
 }
 
 .boton3 {
@@ -63,17 +83,51 @@ body {
     height: 20%;
     width: 30%;
     font-size: larger;
+    border-radius: 50px;
+
 }
 
 .boton2 {
     box-sizing: border-box;
     height: 15%;
-    width: 50%;
-    border-radius: 50%;
+    width: 80%;
+    border-radius: 10px;
     font-size: xx-large;
+    border-radius: 30px;
 }
 
 #reset,
 #borrar {
     font-size: xx-small;
+    box-sizing: border-box;
+    height: 5%;
+    width: 80%;
+    border-radius: 10px;
+    border-radius: 30px;
+}
+
+.boton, .boton3 {
+    background-color: #f0f2f5;
+    border: none;                 
+    border-radius: 12px;          
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.boton:hover, .boton3:hover {
+    background-color: #e4e6eb;
+}
+
+.boton2 {
+    background-color: #e4e6eb;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 1px;
 }

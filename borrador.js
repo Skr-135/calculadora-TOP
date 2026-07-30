@@ -51,3 +51,14 @@ botonesNumeros.forEach((segundoInput) =>{
 botonesOperadores.forEach((opClick) =>{
     opClick.addEventListener("click", operador)
 })
+function inputS (event){
+    const selecPrev = event.target.textContent;
+    selecAct = selecPrev 
+    etapa = "numeroAct2";
+console.log(numeroAct1, selecAct, numeroAct2, etapa, "console de inputS");
+actualizarPantalla()
+}
+
+botonesSelec.forEach((botonIndividual) =>{
+    botonIndividual.addEventListener("click", inputS)
+})
